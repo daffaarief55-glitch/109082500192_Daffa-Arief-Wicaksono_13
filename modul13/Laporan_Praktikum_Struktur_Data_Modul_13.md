@@ -1,5 +1,5 @@
 # <h1 align="center">Laporan Praktikum Modul 13 - Multi Linked List</h1>
-<p align="center">Muhammad Dhimas Hafizh Fathurrahman - 2311102151</p>
+<p align="center">Daffa Arief Wicaksono - 109082500192</p>
 
 ## Dasar Teori
 
@@ -43,9 +43,7 @@ Circular Linked List merupakan list yang node terakhirnya menunjuk kembali ke no
 
 ## Guided
 
-Pada bagian guided, program yang digunakan adalah simulasi pengelolaan menu restoran dengan menerapkan konsep **Multi Linked List**. List induk menyimpan kategori makanan, sedangkan setiap kategori mempunyai list anak yang berisi daftar makanan atau minuman. Kedua jenis node menggunakan pointer `next` dan `prev`, sehingga penyisipan serta penghapusan dapat dilakukan dari beberapa posisi.
-
-### 1. Deklarasi Struktur Data pada File `mll.h`
+### 1.`mll.h`
 
 ```C++
 #ifndef MLL_H
@@ -147,7 +145,7 @@ void hapusListAnak(listAnak &LAnak);
 
 Pointer `first` dan `last` pada `listInduk` maupun `listAnak` digunakan untuk menandai elemen pertama dan terakhir. Setiap node juga mempunyai pointer `next` dan `prev` untuk menghubungkan node sebelumnya dan sesudahnya. Di bagian akhir file terdapat prototype fungsi, seperti pembuatan list, alokasi memori, insert, delete, pencarian, update, dan menampilkan isi list. Deklarasi ini membuat fungsi dapat dipanggil dari file program lain.
 
-### 2. Implementasi Fungsi pada File `mll.cpp`
+### 2. `mll.cpp`
 
 ```C++
 #include "mll.h"
@@ -826,7 +824,7 @@ Operasi pada parent meliputi `insertFirstParent()`, `insertLastParent()`, dan `i
 
 Operasi child mempunyai cara kerja yang hampir sama, tetapi dilakukan pada list anak milik kategori tertentu. Fungsi pencarian `findParentByID()` mencari kategori berdasarkan ID kategori, sedangkan `findChildByID()` menelusuri kategori beserta daftar makanan di dalamnya. Fungsi update digunakan untuk mengubah nama kategori atau nama dan harga makanan berdasarkan ID. Terakhir, fungsi `printStrukturMLL()`, `printListInduk()`, dan `printListAnak()` menampilkan data yang tersimpan dalam list.
 
-### 3. Pengujian Program pada File `main.cpp`
+### 3.  `main.cpp`
 
 ```C++
 #include "mll.h"
@@ -946,7 +944,7 @@ Dari pengujian tersebut, terlihat bahwa satu node parent dapat memiliki beberapa
 
 **Catatan penyesuaian kode:** Pada potongan ADT di modul terdapat beberapa penulisan yang tidak konsisten. Field informasi pada node induk ditulis menggunakan `infotypeanak`, padahal tipe data induk sudah didefinisikan sebagai `infotypeinduk`. Selain itu, prototype `printInfo()` dan `nbList()` menggunakan nama tipe `list` yang belum dideklarasikan. Pada implementasi ini, field induk menggunakan `infotypeinduk` dan ditambahkan alias `list = listinduk` agar program dapat dikompilasi. Parameter `X` pada `findBeforeAnak()` tetap dipertahankan sesuai prototype modul, tetapi tidak digunakan karena struktur list anak tidak menyimpan identitas induknya.
 
-#### File `multilist.h`
+####  `multilist.h`
 
 ```C++
 #ifndef MULTILIST_H_INCLUDED
@@ -1030,7 +1028,7 @@ void delAll(listinduk &L);
 #endif
 ```
 
-#### File `multilist.cpp`
+#### `multilist.cpp`
 
 ```C++
 #include "multilist.h"
@@ -1372,7 +1370,7 @@ void delAll(listinduk &L) {
 }
 ```
 
-#### File `main_multilist.cpp`
+####  `multilist.cpp`
 
 ```C++
 #include <iostream>
@@ -1430,25 +1428,11 @@ int main() {
 
 ### Output Unguided 1
 
-**Output 1 – Penambahan data induk dan anak**
+**Output 1 **
 
 ![output1](https://github.com/daffaarief55-glitch/109082500192_Daffa-Arief-Wicaksono_13/blob/main/modul13/output_unguide/output1.png?raw=true)
 
-**Output 2 – Penghapusan elemen anak, induk, dan seluruh list**
 
-```text
-=== SETELAH ANAK 1002 DIHAPUS ===
-Induk 101: 1001 -> 1003
-Induk 103: belum memiliki anak
-Induk 102: 2001 -> 2002
-
-=== SETELAH INDUK 102 DIHAPUS ===
-Induk 101: 1001 -> 1003
-Induk 103: belum memiliki anak
-Jumlah induk tersisa: 2
-
-List setelah delAll: kosong
-```
 
 **Penjelasan:** Program membuat tiga elemen induk dengan nilai 101, 103, dan 102. Induk 101 memiliki tiga elemen anak, sedangkan induk 102 memiliki dua elemen anak. Hasil tersebut memperlihatkan bahwa setiap induk dapat mempunyai daftar anak sendiri. Setelah data awal ditampilkan, anak bernilai 1002 dihapus dari induk 101. Selanjutnya, induk 102 dihapus dan seluruh anak yang dimilikinya ikut dibebaskan. Terakhir, `delAll()` menghapus semua elemen yang tersisa sehingga list kembali kosong.
 
@@ -1456,7 +1440,7 @@ List setelah delAll: kosong
 
 **Soal:** Buat ADT dengan informasi mahasiswa berupa nama, NIM, jenis kelamin, dan IPK. Implementasikan operasi pembuatan list, alokasi, dealokasi, insert first/after/last, delete first/after/last, pencarian, dan penampilan data. Fungsi `findElm()` harus mencari berdasarkan NIM.
 
-#### File `circularlist.h`
+####  `circularlist.h`
 
 ```C++
 #ifndef CIRCULARLIST_H_INCLUDED
@@ -1502,7 +1486,7 @@ void printInfo(List L);
 #endif
 ```
 
-#### File `circularlist.cpp`
+####  `circularlist.cpp`
 
 ```C++
 #include "circularlist.h"
@@ -1648,7 +1632,7 @@ void printInfo(List L) {
 }
 ```
 
-#### File `main_circularlist.cpp`
+#### `circularlist.cpp`
 
 ```C++
 #include <iostream>
@@ -1745,153 +1729,10 @@ int main() {
 
 ### Output Unguided 2
 
-**Output 1 – Hasil insert dan pencarian data mahasiswa**
+![output2](https://github.com/daffaarief55-glitch/109082500192_Daffa-Arief-Wicaksono_13/blob/main/modul13/output_unguide/ouput2.png?raw=true)
 
-```text
-Coba insert first, last, dan after
 
-=== DATA MAHASISWA ===
-Nama : Ali
-NIM  : 01
-JK   : l
-IPK  : 3.3
 
-Nama : Bobi
-NIM  : 02
-JK   : l
-IPK  : 3.71
-
-Nama : Hilmi
-NIM  : 08
-JK   : p
-IPK  : 3.3
-
-Nama : Danu
-NIM  : 04
-JK   : l
-IPK  : 4
-
-Nama : Eli
-NIM  : 05
-JK   : p
-IPK  : 3.4
-
-Nama : Fahmi
-NIM  : 06
-JK   : l
-IPK  : 3.45
-
-Nama : Gita
-NIM  : 07
-JK   : p
-IPK  : 3.75
-
-Nama : Cindi
-NIM  : 03
-JK   : p
-IPK  : 3.5
-
-Pencarian NIM 05: Eli ditemukan.
-```
-
-**Output 2 – Hasil operasi delete**
-
-```text
-=== SETELAH DELETE AFTER BOBI ===
-Nama : Ali
-NIM  : 01
-JK   : l
-IPK  : 3.3
-
-Nama : Bobi
-NIM  : 02
-JK   : l
-IPK  : 3.71
-
-Nama : Danu
-NIM  : 04
-JK   : l
-IPK  : 4
-
-Nama : Eli
-NIM  : 05
-JK   : p
-IPK  : 3.4
-
-Nama : Fahmi
-NIM  : 06
-JK   : l
-IPK  : 3.45
-
-Nama : Gita
-NIM  : 07
-JK   : p
-IPK  : 3.75
-
-Nama : Cindi
-NIM  : 03
-JK   : p
-IPK  : 3.5
-
-=== SETELAH DELETE FIRST ===
-Nama : Bobi
-NIM  : 02
-JK   : l
-IPK  : 3.71
-
-Nama : Danu
-NIM  : 04
-JK   : l
-IPK  : 4
-
-Nama : Eli
-NIM  : 05
-JK   : p
-IPK  : 3.4
-
-Nama : Fahmi
-NIM  : 06
-JK   : l
-IPK  : 3.45
-
-Nama : Gita
-NIM  : 07
-JK   : p
-IPK  : 3.75
-
-Nama : Cindi
-NIM  : 03
-JK   : p
-IPK  : 3.5
-
-=== SETELAH DELETE LAST ===
-Nama : Bobi
-NIM  : 02
-JK   : l
-IPK  : 3.71
-
-Nama : Danu
-NIM  : 04
-JK   : l
-IPK  : 4
-
-Nama : Eli
-NIM  : 05
-JK   : p
-IPK  : 3.4
-
-Nama : Fahmi
-NIM  : 06
-JK   : l
-IPK  : 3.45
-
-Nama : Gita
-NIM  : 07
-JK   : p
-IPK  : 3.75
-
-List setelah seluruh data dihapus: kosong
-```
 
 **Penjelasan:** Program memasukkan data mahasiswa menggunakan operasi `insertFirst()`, `insertLast()`, dan `insertAfter()`. Urutan data berubah sesuai posisi penyisipan. Fungsi `findElm()` mencari mahasiswa berdasarkan NIM; pada pengujian, NIM 05 berhasil menemukan Eli. Setelah itu, program menguji `deleteAfter()`, `deleteFirst()`, dan `deleteLast()`. Setiap node yang dilepas dari list kemudian dibebaskan menggunakan `dealokasi()`. Pada Circular Linked List, pointer node terakhir tetap diarahkan ke `First` selama list masih berisi data. Ketika semua data dihapus, `First` kembali bernilai `Nil`.
 
