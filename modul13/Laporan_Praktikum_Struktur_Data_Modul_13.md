@@ -1432,14 +1432,7 @@ int main() {
 
 **Output 1 – Penambahan data induk dan anak**
 
-```text
-=== DATA MULTI LINKED LIST AWAL ===
-Induk 101: 1001 -> 1002 -> 1003
-Induk 103: belum memiliki anak
-Induk 102: 2001 -> 2002
-Jumlah induk: 3
-Jumlah anak pada induk 101: 3
-```
+![output1](https://github.com/daffaarief55-glitch/109082500192_Daffa-Arief-Wicaksono_13/blob/main/modul13/output_unguide/output1.png?raw=true)
 
 **Output 2 – Penghapusan elemen anak, induk, dan seluruh list**
 
