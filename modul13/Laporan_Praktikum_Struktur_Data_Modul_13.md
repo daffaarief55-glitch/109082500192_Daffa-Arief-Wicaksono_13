@@ -834,14 +834,13 @@ using namespace std;
 
 int main()
 {
-    // 1. Inisialisasi List
+    
     listInduk L;
     createListInduk(L);
     cout << "=== MENU RESTORAN DIBUAT ===" << endl
          << endl;
 
-    // 2. Membuat Data Parent (Kategori Makanan)
-    // Kita simpan pointer-nya agar mudah memasukkan anak nanti
+    
     NodeParent Kat1 = alokasiNodeParent("K01", "Makanan Berat");
     insertFirstParent(L, Kat1);
 
@@ -853,23 +852,23 @@ int main()
 
     cout << endl;
 
-    // 3. Memasukkan Data Child (Menu Makanan) ke Kategori Tertentu
+    
 
-    // --> Isi Kategori Makanan Berat (K01)
+   
     NodeChild Mkn1 = alokasiNodeChild("M01", "Nasi Goreng Spesial", 25000);
     insertFirstChild(Kat1->L_Anak, Mkn1);
 
     NodeChild Mkn2 = alokasiNodeChild("M02", "Ayam Bakar Madu", 30000);
     insertLastChild(Kat1->L_Anak, Mkn2);
 
-    // --> Isi Kategori Minuman (K02)
+   
     NodeChild Min1 = alokasiNodeChild("D01", "Es Teh Manis", 5000);
     insertLastChild(Kat2->L_Anak, Min1);
 
     NodeChild Min2 = alokasiNodeChild("D02", "Jus Alpukat", 15000);
     insertFirstChild(Kat2->L_Anak, Min2);
 
-    // --> Isi Kategori Dessert (K03)
+   
     NodeChild Des1 = alokasiNodeChild("S01", "Puding Coklat", 10000);
     insertLastChild(Kat3->L_Anak, Des1);
     cout << endl;
@@ -878,7 +877,7 @@ int main()
     printStrukturMLL(L);
     cout << endl;
 
-    // 4. Test Pencarian (Find)
+    
     cout << "=== TEST PENCARIAN ===" << endl;
     findParentByID(L, "K02"); // Cari Kategori Minuman
     cout << "---------------------------" << endl;
@@ -888,34 +887,31 @@ int main()
     cout << "---------------------------" << endl;
     cout << endl;
 
-    // 5. Test Update Data
+   
     cout << "=== TEST UPDATE ===" << endl;
-    // Update Nama Kategori (Parent)
-    // Mengubah "Dessert" menjadi "Makanan Penutup"
+    
     updateDataParentByID(L, "K03", "Makanan Penutup");
     cout << "---------------------------" << endl;
 
-    // Update Data Makanan (Child)
-    // Mengubah "Nasi Goreng Spesial" jadi "Nasgor Gila", harga naik jadi 28000
+   
     updateDataChildByID(L, "M01", "Nasgor Gila", 28000);
     cout << "---------------------------" << endl;
 
     cout << "\n=== SETELAH UPDATE ===" << endl;
-    // Kita cek apakah data berubah
+    
     printListInduk(L); // Cek nama kategori saja
     cout << endl;
     printListAnak(L, Kat1); // Cek list anak di kategori 1
     cout << endl;
 
-    // 6. Test Penghapusan (Delete)
+
     cout << "=== TEST DELETE ===" << endl;
 
-    // Hapus Child: Hapus Jus Alpukat (D02) dari Minuman
+    
     cout << "> Menghapus Child D02..." << endl;
     deleteFirstChild(Kat2->L_Anak);
 
-    // Hapus Parent: Hapus Kategori Dessert/Makanan Penutup (K03)
-    // DeleteLastParent akan menghapus elemen terakhir (K03)
+  
     cout << "> Menghapus Parent Terakhir (K03)..." << endl;
     deleteLastParent(L);
 
@@ -983,7 +979,7 @@ struct listinduk {
     address last;
 };
 
-// Alias ini dipakai karena pada modul beberapa prototype menuliskan "list".
+
 using list = listinduk;
 
 bool ListEmpty(listinduk L);
@@ -1124,9 +1120,7 @@ address findBefore(listinduk L, address P) {
 }
 
 address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P) {
-    // Parameter X dipertahankan agar sesuai prototype pada modul.
-    // List anak tidak menyimpan informasi induk, sehingga pencarian dilakukan
-    // berdasarkan alamat node P.
+    
     (void)X;
     if (P == Nil || Lanak.first == Nil || Lanak.first == P) return Nil;
     address_anak Q = Lanak.first;
@@ -1223,7 +1217,7 @@ void delP(listinduk &L, infotypeinduk X) {
     address P = findElm(L, X);
     if (P == Nil) return;
 
-    // Semua elemen anak milik induk ikut dihapus agar tidak menyisakan memori.
+   
     address_anak A = P->lanak.first;
     while (A != Nil) {
         address_anak nextA = A->next;
@@ -1382,7 +1376,7 @@ int main() {
     listinduk L;
     CreateList(L);
 
-    // Membuat tiga elemen induk.
+ 
     address I1 = alokasi(101);
     address I2 = alokasi(102);
     address I3 = alokasi(103);
@@ -1390,14 +1384,14 @@ int main() {
     insertLast(L, I2);
     insertAfter(L, I3, I1);
 
-    // Menambahkan elemen anak pada induk 101.
+    
     address induk101 = findElm(L, 101);
     insertFirstAnak(induk101->lanak, alokasiAnak(1001));
     insertLastAnak(induk101->lanak, alokasiAnak(1003));
     address_anak anak1001 = findElm(induk101->lanak, 1001);
     insertAfterAnak(induk101->lanak, alokasiAnak(1002), anak1001);
 
-    // Menambahkan elemen anak pada induk 102.
+  
     address induk102 = findElm(L, 102);
     insertLastAnak(induk102->lanak, alokasiAnak(2001));
     insertLastAnak(induk102->lanak, alokasiAnak(2002));
@@ -1407,18 +1401,18 @@ int main() {
     cout << "Jumlah induk: " << nbList(L) << '\n';
     cout << "Jumlah anak pada induk 101: " << nbListAnak(induk101->lanak) << "\n\n";
 
-    // Menghapus anak 1002 dari induk 101.
+   
     delPAnak(induk101->lanak, 1002);
     cout << "=== SETELAH ANAK 1002 DIHAPUS ===\n";
     printInfo(L);
 
-    // Menghapus induk 102. Anak-anaknya ikut dihapus.
+    
     delP(L, 102);
     cout << "\n=== SETELAH INDUK 102 DIHAPUS ===\n";
     printInfo(L);
     cout << "Jumlah induk tersisa: " << nbList(L) << '\n';
 
-    // Mengosongkan seluruh list dan membebaskan memori.
+   
     delAll(L);
     cout << "\nList setelah delAll: ";
     cout << (ListEmpty(L) ? "kosong" : "tidak kosong") << '\n';
