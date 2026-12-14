@@ -1376,22 +1376,21 @@ int main() {
     listinduk L;
     CreateList(L);
 
- 
     address I1 = alokasi(101);
     address I2 = alokasi(102);
     address I3 = alokasi(103);
+
     insertFirst(L, I1);
     insertLast(L, I2);
     insertAfter(L, I3, I1);
 
-    
     address induk101 = findElm(L, 101);
     insertFirstAnak(induk101->lanak, alokasiAnak(1001));
     insertLastAnak(induk101->lanak, alokasiAnak(1003));
+
     address_anak anak1001 = findElm(induk101->lanak, 1001);
     insertAfterAnak(induk101->lanak, alokasiAnak(1002), anak1001);
 
-  
     address induk102 = findElm(L, 102);
     insertLastAnak(induk102->lanak, alokasiAnak(2001));
     insertLastAnak(induk102->lanak, alokasiAnak(2002));
@@ -1401,21 +1400,19 @@ int main() {
     cout << "Jumlah induk: " << nbList(L) << '\n';
     cout << "Jumlah anak pada induk 101: " << nbListAnak(induk101->lanak) << "\n\n";
 
-   
     delPAnak(induk101->lanak, 1002);
     cout << "=== SETELAH ANAK 1002 DIHAPUS ===\n";
     printInfo(L);
 
-    
     delP(L, 102);
     cout << "\n=== SETELAH INDUK 102 DIHAPUS ===\n";
     printInfo(L);
     cout << "Jumlah induk tersisa: " << nbList(L) << '\n';
 
-   
     delAll(L);
     cout << "\nList setelah delAll: ";
     cout << (ListEmpty(L) ? "kosong" : "tidak kosong") << '\n';
+
     return 0;
 }
 ```
@@ -1569,7 +1566,7 @@ void deleteAfter(List &L, address Prec, address &P) {
     if (!isMember(L, Prec)) return;
     address Target = Prec->next;
 
-    // Pada list satu elemen, successor Prec adalah Prec itu sendiri.
+   
     if (Target == Prec) {
         L.First = Nil;
         P = Target;
@@ -1684,14 +1681,14 @@ int main() {
     cout << "\n=== DATA MAHASISWA ===\n";
     printInfo(L);
 
-    // Pengujian pencarian berdasarkan NIM.
+   
     x.nim = "05";
     P1 = findElm(L, x);
     cout << "Pencarian NIM 05: ";
     if (P1 != Nil) cout << P1->info.nama << " ditemukan.\n";
     else cout << "data tidak ditemukan.\n";
 
-    // Menguji deleteAfter: data setelah Bobi (NIM 02), yaitu Hilmi, dihapus.
+   
     x.nim = "02";
     P1 = findElm(L, x);
     deleteAfter(L, P1, P2);
@@ -1699,19 +1696,19 @@ int main() {
     printInfo(L);
     dealokasi(P2);
 
-    // Menguji deleteFirst.
+   
     deleteFirst(L, P1);
     cout << "=== SETELAH DELETE FIRST ===\n";
     printInfo(L);
     dealokasi(P1);
 
-    // Menguji deleteLast.
+    
     deleteLast(L, P1);
     cout << "=== SETELAH DELETE LAST ===\n";
     printInfo(L);
     dealokasi(P1);
 
-    // Mengosongkan sisa list dengan tetap membebaskan memori setiap node.
+    
     while (L.First != Nil) {
         deleteFirst(L, P1);
         dealokasi(P1);
